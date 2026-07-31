@@ -1,0 +1,39 @@
+{
+  "MODEL_NAMES": {
+    "DEFAULT": "",
+    "SALES": "sales",
+    "WIZARD": "wizardModel",
+    "ADDRESS_OPTIONS": "addressOptions"
+  },
+  "ROUTES": {
+    "SEARCH": "CustomerSearch",
+    "WIZARD": "CreateCustomerWizard",
+    "DETAIL": "CustomerDetail",
+    "SALES_ORDER": "SalesOrder"
+  },
+  "PRESET_PLACES": [
+    { "key": "Sandton City, Rivonia Rd, Sandton, 2196", "text": "Sandton City Shopping Centre", "subtext": "Rivonia Rd, Sandhurst, Sandton, Gauteng, 2196" },
+    { "key": "Mall of Africa, Midrand, 1685", "text": "Mall of Africa", "subtext": "Magwa Cres, Waterfall City, Midrand, Gauteng, 1685" },
+    { "key": "OR Tambo International Airport, Kempton Park, 1619", "text": "OR Tambo International Airport", "subtext": "Kempton Park, Gauteng, 1619" },
+    { "key": "V&A Waterfront, Cape Town, 8001", "text": "V&A Waterfront", "subtext": "Breakwater Blvd, Cape Town, 8001" }
+  ],
+  "PRESET_SUGGESTIONS": [
+    { "keySuffix": ", Gauteng, South Africa", "displayPrefix": "📍 " },
+    { "sampleCommercialSuffix": " Commercial Park, Sandton, 2196" }
+  ],
+  "COUNTRIES": [
+    "South Africa (ZA)", "Angola (AO)", "Botswana (BW)", "Eswatini (SZ)", "Lesotho (LS)", "Namibia (NA)", "Zambia (ZM)"
+  ],
+  "ZA_PROVINCES": [
+    "Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo", "Mpumalanga", "Northern Cape", "North West", "Western Cape"
+  ],
+  "MAX_ADDRESSES": 5,
+  "DEFAULTS": {
+    "ENTITY_TYPE": "Company",
+    "PROVINCE": "Gauteng",
+    "COUNTRY": "South Africa (ZA)",
+    "SALES_ORG": "1000 - Sales Org",
+    "DISTRIBUTION_CHANNEL": "10 - Direct",
+    "DIVISION": "00 - Cross Division"
+  }
+}
