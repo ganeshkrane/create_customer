@@ -1,0 +1,515 @@
+<mvc:View
+  controllerName="pepkor.lifestyle.customer.controller.CustomerDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="customerDetailPage"
+    title="Customer Master Details - {customer>/customerNo}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    class="sapUiCompact">
+
+    <headerContent>
+      <MenuButton
+        icon="sap-icon://action"
+        tooltip="Navigate"
+        type="Transparent">
+        <menu>
+          <Menu itemSelected=".onNavigateMenuItemSelect">
+            <items>
+              <MenuItem key="SalesOrder" text="Navigate to Sales Order" icon="sap-icon://sales-order"/>
+              <MenuItem key="Quotation" text="Navigate to Quotation App" icon="sap-icon://document"/>
+            </items>
+          </Menu>
+        </menu>
+      </MenuButton>
+    </headerContent>
+
+    <content>
+      <!-- Object Header for high-level Customer Context -->
+      <ObjectHeader
+        title="{customer>/customerName}"
+        number="{customer>/customerNo}"
+        numberUnit="{customer>/entityType}"
+        numberActive="true"
+        numberPress=".onCustomerNumberPress"
+        intro="Customer Overview">
+        <statuses>
+          <ObjectStatus
+            text="{customer>/status}"
+            state="{= ${customer>/status} === 'Active' ? 'Success' : 'Error' }"/>
+          <ObjectStatus
+            text="Sales Org: {customer>/salesOrg}"/>
+        </statuses>
+        <attributes>
+          <ObjectAttribute
+            text="Customer ID: {customer>/customerNo}"
+            active="true"
+            press=".onCustomerNumberPress"/>
+          <ObjectAttribute text="Contact: {customer>/mobileNumber}"/>
+          <ObjectAttribute text="Email: {customer>/emailAddress}"/>
+          <ObjectAttribute text="Location: {customer>/cityTown}, {customer>/province}"/>
+        </attributes>
+      </ObjectHeader>
+
+      <!-- Text-Only TabBar for Customer Details (icontabbartext) -->
+      <IconTabBar id="customerDetailTabBar" expandable="false" headerMode="Inline" class="sapUiResponsiveContentPadding">
+        <items>
+
+          <!-- Tab 1: Basic Details -->
+          <IconTabFilter text="Basic Details">
+            <VBox class="sapUiSmallMargin">
+              <!-- Edit / Cancel Buttons above form -->
+              <FlexBox justifyContent="End" alignItems="Center" class="sapUiTinyMarginBottom">
+                <Button
+                  text="Edit"
+                  icon="sap-icon://edit"
+                  type="Emphasized"
+                  press=".onEditBasicDetails"
+                  visible="{= !${ui>/editBasic} }"/>
+                <Button
+                  text="Cancel"
+                  icon="sap-icon://decline"
+                  press=".onCancelBasicDetails"
+                  visible="{ui>/editBasic}"/>
+              </FlexBox>
+
+              <f:SimpleForm
+                editable="{ui>/editBasic}"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                columnsXL="2" columnsL="2" columnsM="1"
+                singleContainerFullWidth="false">
+                <f:content>
+                  <core:Title text="Identification &amp; General Info"/>
+                  
+                  <Label text="Customer Number"/>
+                  <Link text="{customer>/customerNo}" press=".onCustomerNumberPress"/>
+
+                  <Label text="PlusMore Number"/>
+                  <VBox>
+                    <Text text="{customer>/plusMoreNo}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/plusMoreNo}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Entity Type"/>
+                  <VBox>
+                    <Text text="{customer>/entityType}" visible="{= !${ui>/editBasic} }"/>
+                    <Select selectedKey="{customer>/entityType}" visible="{ui>/editBasic}">
+                      <core:Item key="Company" text="Company"/>
+                      <core:Item key="Individual" text="Individual"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Customer / Legal Name"/>
+                  <VBox>
+                    <Text text="{customer>/customerName}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/customerName}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Company Registration No."/>
+                  <VBox>
+                    <Text text="{customer>/companyRegNo}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/companyRegNo}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="VAT Number"/>
+                  <VBox>
+                    <Text text="{customer>/vatNumber}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/vatNumber}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Title &amp; Name"/>
+                  <VBox>
+                    <Text text="{customer>/title} {customer>/firstName} {customer>/surname}" visible="{= !${ui>/editBasic} }"/>
+                    <HBox visible="{ui>/editBasic}">
+                      <Select selectedKey="{customer>/title}" class="sapUiTinyMarginEnd">
+                        <core:Item key="Mr." text="Mr."/>
+                        <core:Item key="Mrs." text="Mrs."/>
+                        <core:Item key="Ms." text="Ms."/>
+                        <core:Item key="Dr." text="Dr."/>
+                      </Select>
+                      <Input value="{customer>/firstName}" placeholder="First Name" class="sapUiTinyMarginEnd"/>
+                      <Input value="{customer>/surname}" placeholder="Surname"/>
+                    </HBox>
+                  </VBox>
+
+                  <Label text="ID Type &amp; Number"/>
+                  <VBox>
+                    <Text text="{customer>/idType} - {customer>/idNumber}" visible="{= !${ui>/editBasic} }"/>
+                    <HBox visible="{ui>/editBasic}">
+                      <Select selectedKey="{customer>/idType}" class="sapUiTinyMarginEnd">
+                        <core:Item key="SA ID Number" text="SA ID Number"/>
+                        <core:Item key="Passport" text="Passport"/>
+                        <core:Item key="Foreign ID" text="Foreign ID"/>
+                      </Select>
+                      <Input value="{customer>/idNumber}" placeholder="ID Number"/>
+                    </HBox>
+                  </VBox>
+
+                  <Label text="Date of Birth / Reg Date"/>
+                  <VBox>
+                    <Text text="{customer>/dateOfBirth}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/dateOfBirth}" visible="{ui>/editBasic}" placeholder="DD.MM.YYYY"/>
+                  </VBox>
+
+                  <Label text="Gender"/>
+                  <VBox>
+                    <Text text="{customer>/gender}" visible="{= !${ui>/editBasic} }"/>
+                    <Select selectedKey="{customer>/gender}" visible="{ui>/editBasic}">
+                      <core:Item key="Male" text="Male"/>
+                      <core:Item key="Female" text="Female"/>
+                      <core:Item key="Other" text="Other"/>
+                    </Select>
+                  </VBox>
+
+                  <core:Title text="Contact &amp; Sales Setup"/>
+                  
+                  <Label text="Mobile Contact Number"/>
+                  <VBox>
+                    <Text text="{customer>/mobileNumber}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/mobileNumber}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Email Address"/>
+                  <VBox>
+                    <Text text="{customer>/emailAddress}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/emailAddress}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Customer Category"/>
+                  <VBox>
+                    <Text text="{customer>/customerCategory}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/customerCategory}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Customer Group"/>
+                  <VBox>
+                    <Text text="{customer>/customerGroup}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/customerGroup}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Sales Organization"/>
+                  <VBox>
+                    <Text text="{customer>/salesOrg}" visible="{= !${ui>/editBasic} }"/>
+                    <Select selectedKey="{customer>/salesOrg}" visible="{ui>/editBasic}">
+                      <core:Item key="1000 - Sales Org" text="1000 - Sales Org"/>
+                      <core:Item key="2000 - Pepkor Retail" text="2000 - Pepkor Retail"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Distribution Channel"/>
+                  <VBox>
+                    <Text text="{customer>/distributionChannel}" visible="{= !${ui>/editBasic} }"/>
+                    <Select selectedKey="{customer>/distributionChannel}" visible="{ui>/editBasic}">
+                      <core:Item key="10 - Direct" text="10 - Direct"/>
+                      <core:Item key="20 - Wholesale" text="20 - Wholesale"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Division"/>
+                  <VBox>
+                    <Text text="{customer>/division}" visible="{= !${ui>/editBasic} }"/>
+                    <Select selectedKey="{customer>/division}" visible="{ui>/editBasic}">
+                      <core:Item key="00 - Cross Division" text="00 - Cross Division"/>
+                      <core:Item key="10 - Electronics" text="10 - Electronics"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Industry"/>
+                  <VBox>
+                    <Text text="{customer>/industry}" visible="{= !${ui>/editBasic} }"/>
+                    <Input value="{customer>/industry}" visible="{ui>/editBasic}"/>
+                  </VBox>
+
+                  <Label text="Language"/>
+                  <VBox>
+                    <Text text="{customer>/language}" visible="{= !${ui>/editBasic} }"/>
+                    <Select selectedKey="{customer>/language}" visible="{ui>/editBasic}">
+                      <core:Item key="English" text="English"/>
+                      <core:Item key="Afrikaans" text="Afrikaans"/>
+                      <core:Item key="isiZulu" text="isiZulu"/>
+                      <core:Item key="isiXhosa" text="isiXhosa"/>
+                      <core:Item key="Sotho" text="Sotho"/>
+                    </Select>
+                  </VBox>
+                </f:content>
+              </f:SimpleForm>
+
+              <FlexBox justifyContent="End" class="sapUiMediumMarginTop" visible="{ui>/editBasic}">
+                <Button
+                  text="Save Basic Details"
+                  type="Emphasized"
+                  icon="sap-icon://save"
+                  press=".onSaveBasicDetails"/>
+              </FlexBox>
+            </VBox>
+          </IconTabFilter>
+
+          <!-- Tab 2: Billing / Delivery Address -->
+          <IconTabFilter text="Billing &amp; Delivery Address">
+            <VBox class="sapUiSmallMargin">
+              <!-- Single Add New Address Button for the Billing & Delivery Address Section -->
+              <FlexBox justifyContent="End" alignItems="Center" class="sapUiTinyMarginBottom">
+                <Button
+                  text="Add New Address"
+                  type="Emphasized"
+                  icon="sap-icon://add"
+                  press=".onAddNewAddressDialog"
+                  enabled="{= (${customer>/savedAddresses}.length || 0) &lt; 5 }"/>
+              </FlexBox>
+
+              <VBox items="{customer>/savedAddresses}">
+                <items>
+                  <Panel expandable="true" expanded="true" headerText="{customer>addressLabel}" class="sapUiSmallMarginBottom">
+                    <headerToolbar>
+                      <OverflowToolbar>
+                        <Title text="{customer>addressLabel}" level="H5"/>
+                        <ObjectStatus text="{customer>addressType}" state="Success" icon="sap-icon://home" class="sapUiTinyMarginBegin"/>
+                        <ToolbarSpacer/>
+                        <Button
+                          text="Edit"
+                          icon="sap-icon://edit"
+                          type="Emphasized"
+                          press=".onEditAddressDetails"
+                          visible="{= !${customer>isEditing} }"/>
+                        <Button
+                          text="Cancel"
+                          icon="sap-icon://decline"
+                          press=".onCancelAddressDetails"
+                          visible="{customer>isEditing}"/>
+                        <Button icon="sap-icon://delete" type="Transparent" tooltip="Delete Address" press=".onDeleteCustomerAddress"/>
+                      </OverflowToolbar>
+                    </headerToolbar>
+                    <f:SimpleForm
+                      editable="{customer>isEditing}"
+                      layout="ResponsiveGridLayout"
+                      labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                      emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                      columnsXL="2" columnsL="2" columnsM="1">
+                      <f:content>
+                        <core:Title text="Address Location"/>
+
+                        <Label text="Address Label"/>
+                        <VBox>
+                          <Text text="{customer>addressLabel}" visible="{= !${customer>isEditing} }"/>
+                          <Input value="{customer>addressLabel}" maxLength="40" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="Address Type"/>
+                        <VBox>
+                          <Text text="{customer>addressType}" visible="{= !${customer>isEditing} }"/>
+                          <Select selectedKey="{customer>addressType}" visible="{customer>isEditing}">
+                            <core:Item key="House / Residential" text="House / Residential"/>
+                            <core:Item key="Office / Business" text="Office / Business"/>
+                            <core:Item key="Townhouse / Estate" text="Townhouse / Estate"/>
+                            <core:Item key="Apartment / Flat" text="Apartment / Flat"/>
+                          </Select>
+                        </VBox>
+
+                        <Label text="House / Stand / Unit No."/>
+                        <VBox>
+                          <Text text="{= (${customer>houseNumber} || ${customer>unitNumber} || ${customer>apartmentNumber} || '-') }" visible="{= !${customer>isEditing} }"/>
+                          <Input value="{customer>houseNumber}" maxLength="10" placeholder="House / Stand No." visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="Street Name"/>
+                        <VBox>
+                          <Text text="{customer>streetName}" visible="{= !${customer>isEditing} }"/>
+                          <Input value="{customer>streetName}" maxLength="80" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="Suburb"/>
+                        <VBox>
+                          <Text text="{customer>suburb}" visible="{= !${customer>isEditing} }"/>
+                          <Input value="{customer>suburb}" maxLength="60" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="City / Town"/>
+                        <VBox>
+                          <Text text="{customer>cityTown}" visible="{= !${customer>isEditing} }"/>
+                          <Input value="{customer>cityTown}" maxLength="60" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="Province"/>
+                        <VBox>
+                          <Text text="{customer>province}" visible="{= !${customer>isEditing} }"/>
+                          <Select selectedKey="{customer>province}" visible="{customer>isEditing}">
+                            <core:Item key="Gauteng" text="Gauteng"/>
+                            <core:Item key="Western Cape" text="Western Cape"/>
+                            <core:Item key="KwaZulu-Natal" text="KwaZulu-Natal"/>
+                            <core:Item key="Eastern Cape" text="Eastern Cape"/>
+                            <core:Item key="Free State" text="Free State"/>
+                            <core:Item key="Limpopo" text="Limpopo"/>
+                            <core:Item key="Mpumalanga" text="Mpumalanga"/>
+                            <core:Item key="North West" text="North West"/>
+                            <core:Item key="Northern Cape" text="Northern Cape"/>
+                          </Select>
+                        </VBox>
+
+                        <Label text="Country"/>
+                        <VBox>
+                          <Text text="{customer>country}" visible="{= !${customer>isEditing} }"/>
+                          <Select selectedKey="{customer>country}" visible="{customer>isEditing}">
+                            <core:Item key="South Africa (ZA)" text="South Africa (ZA)"/>
+                            <core:Item key="Angola (AO)" text="Angola (AO)"/>
+                            <core:Item key="Botswana (BW)" text="Botswana (BW)"/>
+                            <core:Item key="Eswatini (SZ)" text="Eswatini (SZ)"/>
+                            <core:Item key="Lesotho (LS)" text="Lesotho (LS)"/>
+                            <core:Item key="Namibia (NA)" text="Namibia (NA)"/>
+                            <core:Item key="Zambia (ZM)" text="Zambia (ZM)"/>
+                          </Select>
+                        </VBox>
+
+                        <Label text="Postal Code"/>
+                        <VBox>
+                          <Text text="{customer>postalCode}" visible="{= !${customer>isEditing} }"/>
+                          <Input value="{customer>postalCode}" maxLength="10" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <core:Title text="Delivery Preferences &amp; Instructions"/>
+
+                        <Label text="Address Instructions"/>
+                        <VBox>
+                          <Text text="{customer>addressInstructions}" visible="{= !${customer>isEditing} }"/>
+                          <TextArea value="{customer>addressInstructions}" maxLength="200" rows="2" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="Weekday Delivery"/>
+                        <VBox>
+                          <ObjectStatus
+                            text="{= ${customer>deliveryOnWeekdays} !== false ? 'Allowed (Mon-Fri 08:00 - 17:00)' : 'Not Allowed'}"
+                            state="Success"
+                            visible="{= !${customer>isEditing} }"/>
+                          <CheckBox text="Allowed on Weekdays (Mon-Fri)" selected="{customer>deliveryOnWeekdays}" visible="{customer>isEditing}"/>
+                        </VBox>
+
+                        <Label text="Weekend Delivery Rule"/>
+                        <VBox>
+                          <ObjectStatus
+                            text="{= ${customer>noDeliveryOnWeekends} ? 'No Weekend Deliveries' : 'Allowed'}"
+                            state="{= ${customer>noDeliveryOnWeekends} ? 'Warning' : 'None'}"
+                            visible="{= !${customer>isEditing} }"/>
+                          <CheckBox text="No Weekend Deliveries" selected="{customer>noDeliveryOnWeekends}" visible="{customer>isEditing}"/>
+                        </VBox>
+                      </f:content>
+                    </f:SimpleForm>
+
+                    <FlexBox justifyContent="End" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiTinyMarginBottom" visible="{customer>isEditing}">
+                      <Button
+                        text="Save Address"
+                        type="Emphasized"
+                        icon="sap-icon://save"
+                        press=".onSaveAddressDetails"/>
+                    </FlexBox>
+                  </Panel>
+                </items>
+              </VBox>
+            </VBox>
+          </IconTabFilter>
+
+          <!-- Tab 3: Marketing Information & Preferences -->
+          <IconTabFilter text="Marketing Info &amp; Preferences">
+            <VBox class="sapUiSmallMargin">
+              <!-- Edit / Cancel Buttons above form -->
+              <FlexBox justifyContent="End" alignItems="Center" class="sapUiTinyMarginBottom">
+                <Button
+                  text="Edit"
+                  icon="sap-icon://edit"
+                  type="Emphasized"
+                  press=".onEditMarketing"
+                  visible="{= !${ui>/editMarketing} }"/>
+                <Button
+                  text="Cancel"
+                  icon="sap-icon://decline"
+                  press=".onCancelMarketing"
+                  visible="{ui>/editMarketing}"/>
+              </FlexBox>
+
+              <f:SimpleForm
+                editable="{ui>/editMarketing}"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                columnsXL="2" columnsL="2" columnsM="1">
+                <f:content>
+                  <core:Title text="Communication &amp; Marketing Preferences"/>
+
+                  <Label text="Preferred Channel"/>
+                  <VBox>
+                    <Text text="{customer>/preferredChannel}" visible="{= !${ui>/editMarketing} }"/>
+                    <Select selectedKey="{customer>/preferredChannel}" visible="{ui>/editMarketing}">
+                      <core:Item key="Email" text="Email"/>
+                      <core:Item key="SMS" text="SMS"/>
+                      <core:Item key="WhatsApp" text="WhatsApp"/>
+                      <core:Item key="Phone Call" text="Phone Call"/>
+                      <core:Item key="Postal Mail" text="Postal Mail"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Marketing Consent / Opt-In"/>
+                  <VBox>
+                    <ObjectStatus
+                      text="{customer>/marketingConsent}"
+                      state="{= ${customer>/marketingConsent} === 'Yes' ? 'Success' : 'None'}"
+                      visible="{= !${ui>/editMarketing} }"/>
+                    <Select selectedKey="{customer>/marketingConsent}" visible="{ui>/editMarketing}">
+                      <core:Item key="Yes" text="Yes (Opted In)"/>
+                      <core:Item key="No" text="No (Opted Out)"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Communication Updates"/>
+                  <VBox>
+                    <Text text="{customer>/communication}" visible="{= !${ui>/editMarketing} }"/>
+                    <Select selectedKey="{customer>/communication}" visible="{ui>/editMarketing}">
+                      <core:Item key="All Updates &amp; Promotional Offers" text="All Updates &amp; Promotional Offers"/>
+                      <core:Item key="Transactional Only" text="Transactional Only"/>
+                      <core:Item key="Weekly Digest" text="Weekly Digest"/>
+                    </Select>
+                  </VBox>
+
+                  <Label text="Acquisition Source"/>
+                  <VBox>
+                    <Text text="{customer>/source}" visible="{= !${ui>/editMarketing} }"/>
+                    <Input value="{customer>/source}" visible="{ui>/editMarketing}"/>
+                  </VBox>
+
+                  <core:Title text="Account Management &amp; Notes"/>
+
+                  <Label text="Assigned Account Manager"/>
+                  <VBox>
+                    <Text text="{customer>/accountManager}" visible="{= !${ui>/editMarketing} }"/>
+                    <Input value="{customer>/accountManager}" visible="{ui>/editMarketing}"/>
+                  </VBox>
+
+                  <Label text="Internal Account Notes"/>
+                  <VBox>
+                    <Text text="{customer>/notes}" visible="{= !${ui>/editMarketing} }"/>
+                    <TextArea value="{customer>/notes}" rows="3" visible="{ui>/editMarketing}"/>
+                  </VBox>
+                </f:content>
+              </f:SimpleForm>
+
+              <FlexBox justifyContent="End" class="sapUiMediumMarginTop" visible="{ui>/editMarketing}">
+                <Button
+                  text="Save Marketing Preferences"
+                  type="Emphasized"
+                  icon="sap-icon://save"
+                  press=".onSaveMarketing"/>
+              </FlexBox>
+            </VBox>
+          </IconTabFilter>
+
+        </items>
+      </IconTabBar>
+    </content>
+
+  </Page>
+</mvc:View>

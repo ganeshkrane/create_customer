@@ -1,0 +1,232 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:f="sap.ui.layout.form">
+  <Dialog
+    title="Add New Address ({= (${customer>/savedAddresses}.length || 0) + 1 }/5)"
+    contentWidth="960px"
+    contentHeight="720px"
+    resizable="true"
+    draggable="true">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <!-- Address Category Selector -->
+        <f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="Select Address Category">
+          <f:content>
+            <Label text="Address Category"/>
+            <SegmentedButton
+              selectedKey="{newAddr>/addressType}"
+              width="100%">
+              <items>
+                <SegmentedButtonItem key="House" text="House / Residential"/>
+                <SegmentedButtonItem key="Office" text="Office / Commercial"/>
+                <SegmentedButtonItem key="Townhouse" text="Townhouse / Estate"/>
+                <SegmentedButtonItem key="Apartment" text="Apartment / Flat"/>
+              </items>
+            </SegmentedButton>
+          </f:content>
+        </f:SimpleForm>
+
+        <!-- Side-by-side Form Fields (Left 50%) and Map Canvas (Right 48%) -->
+        <FlexBox renderType="Bare" wrap="NoWrap" alignItems="Start" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+          
+          <!-- Left Column: Address Form Fields -->
+          <VBox width="50%" class="sapUiSmallMarginEnd">
+            <f:SimpleForm
+              editable="true"
+              layout="ResponsiveGridLayout"
+              title="Address Details"
+              labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12">
+              <f:content>
+                <!-- Address Label -->
+                <Label text="Address Label" required="true"/>
+                <Input
+                  value="{newAddr>/addressLabel}"
+                  valueState="{newAddr>/addressLabelState}"
+                  valueStateText="{newAddr>/addressLabelStateText}"
+                  maxLength="40"
+                  placeholder="e.g. Mom's House, Wife House, Work Place"/>
+
+                <!-- House Specific Fields -->
+                <Label text="House / Stand Number" required="true" visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+                <Input
+                  value="{newAddr>/houseNumber}"
+                  valueState="{newAddr>/houseNumberState}"
+                  valueStateText="{newAddr>/houseNumberStateText}"
+                  maxLength="10"
+                  placeholder="e.g. 10A"
+                  visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+
+                <!-- Office Specific Fields -->
+                <Label text="Suite / Floor" visible="{= ${newAddr>/addressType} === 'Office' || ${newAddr>/addressType} === 'Office / Commercial' || ${newAddr>/addressType} === 'Office / Business' }"/>
+                <Input
+                  value="{newAddr>/unitNumber}"
+                  valueState="{newAddr>/unitNumberState}"
+                  valueStateText="{newAddr>/unitNumberStateText}"
+                  maxLength="20"
+                  placeholder="e.g. Suite 12 / Floor 2"
+                  visible="{= ${newAddr>/addressType} === 'Office' || ${newAddr>/addressType} === 'Office / Commercial' || ${newAddr>/addressType} === 'Office / Business' }"/>
+
+                <Label text="Business Name" visible="{= ${newAddr>/addressType} === 'Office' || ${newAddr>/addressType} === 'Office / Commercial' || ${newAddr>/addressType} === 'Office / Business' }"/>
+                <Input
+                  value="{newAddr>/businessName}"
+                  valueState="{newAddr>/businessNameState}"
+                  valueStateText="{newAddr>/businessNameStateText}"
+                  maxLength="80"
+                  placeholder="e.g. Pepkor Retail / ABC Trading"
+                  visible="{= ${newAddr>/addressType} === 'Office' || ${newAddr>/addressType} === 'Office / Commercial' || ${newAddr>/addressType} === 'Office / Business' }"/>
+
+                <!-- Townhouse Specific Fields -->
+                <Label text="Unit Number" required="true" visible="{= ${newAddr>/addressType} === 'Townhouse' || ${newAddr>/addressType} === 'Townhouse / Estate' }"/>
+                <Input
+                  value="{newAddr>/unitNumber}"
+                  valueState="{newAddr>/unitNumberState}"
+                  valueStateText="{newAddr>/unitNumberStateText}"
+                  maxLength="10"
+                  placeholder="e.g. Unit 45"
+                  visible="{= ${newAddr>/addressType} === 'Townhouse' || ${newAddr>/addressType} === 'Townhouse / Estate' }"/>
+
+                <Label text="Estate Name" required="true" visible="{= ${newAddr>/addressType} === 'Townhouse' || ${newAddr>/addressType} === 'Townhouse / Estate' }"/>
+                <Input
+                  value="{newAddr>/complexName}"
+                  valueState="{newAddr>/complexNameState}"
+                  valueStateText="{newAddr>/complexNameStateText}"
+                  maxLength="80"
+                  placeholder="e.g. Summerfield Estate"
+                  visible="{= ${newAddr>/addressType} === 'Townhouse' || ${newAddr>/addressType} === 'Townhouse / Estate' }"/>
+
+                <!-- Apartment Specific Fields -->
+                <Label text="Apartment Number" required="true" visible="{= ${newAddr>/addressType} === 'Apartment' || ${newAddr>/addressType} === 'Apartment / Flat' }"/>
+                <Input
+                  value="{newAddr>/unitNumber}"
+                  valueState="{newAddr>/unitNumberState}"
+                  valueStateText="{newAddr>/unitNumberStateText}"
+                  maxLength="10"
+                  placeholder="e.g. Apt 4B"
+                  visible="{= ${newAddr>/addressType} === 'Apartment' || ${newAddr>/addressType} === 'Apartment / Flat' }"/>
+
+                <Label text="Apartment / Block Name" required="true" visible="{= ${newAddr>/addressType} === 'Apartment' || ${newAddr>/addressType} === 'Apartment / Flat' }"/>
+                <Input
+                  value="{newAddr>/complexName}"
+                  valueState="{newAddr>/complexNameState}"
+                  valueStateText="{newAddr>/complexNameStateText}"
+                  maxLength="80"
+                  placeholder="e.g. Marine Towers"
+                  visible="{= ${newAddr>/addressType} === 'Apartment' || ${newAddr>/addressType} === 'Apartment / Flat' }"/>
+
+                <!-- Common Address Fields -->
+                <Label text="Street Name" required="true"/>
+                <Input
+                  value="{newAddr>/streetName}"
+                  valueState="{newAddr>/streetNameState}"
+                  valueStateText="{newAddr>/streetNameStateText}"
+                  maxLength="80"
+                  placeholder="e.g. Blue Charm Street"/>
+
+                <Label text="Suburb" required="true" visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+                <Input
+                  value="{newAddr>/suburb}"
+                  valueState="{newAddr>/suburbState}"
+                  valueStateText="{newAddr>/suburbStateText}"
+                  maxLength="60"
+                  placeholder="e.g. Olifantsfontein"
+                  visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+
+                <Label text="City / Town" required="true" visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+                <Input
+                  value="{newAddr>/cityTown}"
+                  valueState="{newAddr>/cityTownState}"
+                  valueStateText="{newAddr>/cityTownStateText}"
+                  maxLength="60"
+                  placeholder="e.g. Midrand"
+                  visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+
+                <Label text="State / Province / Region" required="true" visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+                <ComboBox
+                  value="{newAddr>/province}"
+                  valueState="{newAddr>/provinceState}"
+                  valueStateText="{newAddr>/provinceStateText}"
+                  placeholder="Select or enter state, province, or region"
+                  visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }">
+                  <core:Item key="Gauteng" text="Gauteng"/>
+                  <core:Item key="Western Cape" text="Western Cape"/>
+                  <core:Item key="KwaZulu-Natal" text="KwaZulu-Natal"/>
+                  <core:Item key="Eastern Cape" text="Eastern Cape"/>
+                  <core:Item key="Free State" text="Free State"/>
+                  <core:Item key="Limpopo" text="Limpopo"/>
+                  <core:Item key="Mpumalanga" text="Mpumalanga"/>
+                  <core:Item key="North West" text="North West"/>
+                  <core:Item key="Northern Cape" text="Northern Cape"/>
+                </ComboBox>
+
+                <Label text="Country" required="true" visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+                <ComboBox
+                  value="{newAddr>/country}"
+                  valueState="{newAddr>/countryState}"
+                  valueStateText="{newAddr>/countryStateText}"
+                  placeholder="Select a country"
+                  visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }">
+                  <core:Item key="South Africa (ZA)" text="South Africa (ZA)"/>
+                  <core:Item key="Angola (AO)" text="Angola (AO)"/>
+                  <core:Item key="Botswana (BW)" text="Botswana (BW)"/>
+                  <core:Item key="Eswatini (SZ)" text="Eswatini (SZ)"/>
+                  <core:Item key="Lesotho (LS)" text="Lesotho (LS)"/>
+                  <core:Item key="Namibia (NA)" text="Namibia (NA)"/>
+                  <core:Item key="Zambia (ZM)" text="Zambia (ZM)"/>
+                </ComboBox>
+
+                <Label text="Postal Code" visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+                <Input
+                  value="{newAddr>/postalCode}"
+                  valueState="{newAddr>/postalCodeState}"
+                  valueStateText="{newAddr>/postalCodeStateText}"
+                  maxLength="10"
+                  placeholder="e.g. 1685"
+                  visible="{= ${newAddr>/addressType} === 'House' || ${newAddr>/addressType} === 'House / Residential' }"/>
+
+                <Label text="Address Instructions"/>
+                <TextArea
+                  value="{newAddr>/addressInstructions}"
+                  valueState="{newAddr>/addressInstructionsState}"
+                  valueStateText="{newAddr>/addressInstructionsStateText}"
+                  rows="2"
+                  maxLength="200"
+                  placeholder="Special delivery instructions or gate codes..."/>
+
+                <Label text="Delivery Schedule" required="true" design="Bold" visible="{= ${newAddr>/addressType} === 'Office' || ${newAddr>/addressType} === 'Office / Commercial' || ${newAddr>/addressType} === 'Office / Business' || ${newAddr>/addressType} === 'Townhouse' || ${newAddr>/addressType} === 'Townhouse / Estate' }"/>
+                <VBox visible="{= ${newAddr>/addressType} === 'Office' || ${newAddr>/addressType} === 'Office / Commercial' || ${newAddr>/addressType} === 'Office / Business' || ${newAddr>/addressType} === 'Townhouse' || ${newAddr>/addressType} === 'Townhouse / Estate' }">
+                  <CheckBox selected="{newAddr>/deliveryOnWeekdays}" text="Delivery allowed on Weekdays"/>
+                  <CheckBox selected="{newAddr>/noDeliveryOnWeekends}" text="No Delivery allowed on Weekends"/>
+                </VBox>
+              </f:content>
+            </f:SimpleForm>
+          </VBox>
+
+          <!-- Right Column: Google Map Search & Live Map View -->
+          <VBox width="48%">
+            <Panel headerText="Map &amp; Delivery Location Search" expandable="false">
+              <content>
+                <VBox class="sapUiSmallMargin">
+                  <core:HTML content="{newAddr>/mapHtmlContent}"/>
+
+                  <ObjectStatus
+                    text="{newAddr>/mapLocationStatusText}"
+                    state="Success"
+                    icon="sap-icon://map-2"
+                    class="sapUiTinyMarginTop"/>
+                </VBox>
+              </content>
+            </Panel>
+          </VBox>
+
+        </FlexBox>
+      </VBox>
+    </content>
+    <beginButton>
+      <Button text="Save Address" type="Emphasized" icon="sap-icon://save" press=".onSaveDialogAddress"/>
+    </beginButton>
+    <endButton>
+      <Button text="Cancel" icon="sap-icon://decline" press=".onCancelDialogAddress"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

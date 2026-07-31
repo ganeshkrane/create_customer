@@ -1,0 +1,215 @@
+<mvc:View
+  controllerName="pepkor.lifestyle.customer.controller.CustomerSearch"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:table="sap.ui.table"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <f:DynamicPage id="dynamicPage" headerExpanded="true" class="sapUiCompact">
+    <!-- Dynamic Page Header / FilterBar -->
+    <f:header>
+      <f:DynamicPageHeader pinable="true">
+        <fb:FilterBar
+          id="filterbar"
+          header="Search for Customer"
+          search=".onSearch"
+          reset=".onReset"
+          showGoOnFB="true"
+          showResetOnFB="true"
+          useToolbar="false">
+          <fb:filterGroupItems>
+            <fb:FilterGroupItem name="customerNo" label="Customer Number" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterCustomerNo"
+                  value="{/searchCriteria/customerNo}"
+                  placeholder="Enter Customer Number"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="idNumber" label="Customer ID Number" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterIdNumber"
+                  value="{/searchCriteria/idNumber}"
+                  placeholder="Enter ID Number"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="accountNo" label="Customer Sales Order/Account Number" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterAccountNo"
+                  value="{/searchCriteria/accountNo}"
+                  placeholder="Enter Account Number"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="dealNo" label="Customer Deal Number" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterDealNo"
+                  value="{/searchCriteria/dealNo}"
+                  placeholder="Enter Deal Number"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="plusMoreNo" label="PlusMore Number" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterPlusMoreNo"
+                  value="{/searchCriteria/plusMoreNo}"
+                  placeholder="Enter PlusMore Number"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="customerName" label="Name and Lastname" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterCustomerName"
+                  value="{/searchCriteria/customerName}"
+                  placeholder="Enter Name"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="mobileNumber" label="Contact Number" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterMobileNumber"
+                  value="{/searchCriteria/mobileNumber}"
+                  placeholder="Enter Contact Number"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <fb:FilterGroupItem name="emailAddress" label="Email Address" groupName="Group1" visibleInFilterBar="true">
+              <fb:control>
+                <Input
+                  id="filterEmailAddress"
+                  value="{/searchCriteria/emailAddress}"
+                  placeholder="Enter Email"
+                  submit=".onSearch"/>
+              </fb:control>
+            </fb:FilterGroupItem>
+          </fb:filterGroupItems>
+        </fb:FilterBar>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <!-- Content: sap.ui.table.Table (Grid Table) -->
+    <f:content>
+      <table:Table
+        id="customerTable"
+        rows="{/customers}"
+        selectionMode="singleSelectMaster"
+        visibleRowCount="10"
+        selectionBehavior = "Row"
+        rowSelectionChange=".onSelectCustomer">
+        <table:extension>
+          <table:RowAction>
+            <table:RowActionItem type="Navigation" text="Details" press=".onPressNavDetails"> 
+
+            </table:RowActionItem>
+
+          </table:RowAction>
+          <OverflowToolbar style="Clear">
+            <Title text="Search Results" level="H3"/>
+            <ToolbarSpacer/>
+            <Button
+              icon="sap-icon://add"
+              text="Create Customer"
+              type="Default"
+              press=".onCreateCustomer"/>
+               <Button
+              icon="sap-icon://excel-attachment"
+              text=""
+              type="Emphasized"
+              press=".onExportToExcel"/>
+            <MenuButton
+              icon="sap-icon://action"
+              tooltip="Navigate"
+              type="Transparent">
+              <menu>
+                <Menu itemSelected=".onNavigateMenuItemSelect">
+                  <items>
+                    <MenuItem key="SalesOrder" text="Navigate to Sales Order" icon="sap-icon://sales-order"/>
+                    <MenuItem key="Quotation" text="Navigate to Quotation App" icon="sap-icon://document"/>
+                  </items>
+                </Menu>
+              </menu>
+            </MenuButton>
+          </OverflowToolbar>
+        </table:extension>
+        <table:columns>
+          <table:Column width="140px" sortProperty="customerNo" filterProperty="customerNo">
+            <Label text="Customer No."/>
+            <table:template>
+              <Link text="{customerNo}" press=".onPressNavDetails"/>
+            </table:template>
+          </table:Column>
+          <table:Column width="220px" sortProperty="customerName" filterProperty="customerName">
+            <Label text="Customer Name"/>
+            <table:template>
+              <Text text="{customerName}"/>
+            </table:template>
+          </table:Column>
+
+           <table:Column width="220px" sortProperty="entityType" filterProperty="entityType">
+            <Label text="Entity Type"/>
+            <table:template>
+              <Text text="{entityType}"/>
+            </table:template>
+            </table:Column>
+
+             <table:Column width="220px" sortProperty="customerCategory" filterProperty="customerCategory">
+            <Label text="Customer Category"/>
+            <table:template>
+              <Text text="{customerCategory}"/>
+            </table:template>
+          </table:Column>
+
+          <table:Column width="160px" sortProperty="mobileNumber" filterProperty="mobileNumber">
+            <Label text="Contact Number"/>
+            <table:template>
+              <Text text="{mobileNumber}"/>
+            </table:template>
+          </table:Column>
+          <table:Column width="220px" sortProperty="emailAddress" filterProperty="emailAddress">
+            <Label text="Email Address"/>
+            <table:template>
+              <Text text="{emailAddress}"/>
+            </table:template>
+          </table:Column>
+          <table:Column width="120px" hAlign="Center" sortProperty="status" filterProperty="status">
+            <Label text="Status"/>
+            <table:template>
+              <ObjectStatus
+                text="{status}"
+                state="{= ${status} === 'Active' ? 'Success' : 'Warning' }"/>
+            </table:template>
+          </table:Column>
+          <table:Column width="110px" hAlign="Center">
+            <Label text="Action"/>
+            <table:template>
+              <Button
+                icon="sap-icon://navigation-right-arrow"
+                text=""
+                type="Transparent"
+                press=".onPressNavDetails"/>
+            </table:template>
+          </table:Column>
+           
+        </table:columns>
+      </table:Table>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

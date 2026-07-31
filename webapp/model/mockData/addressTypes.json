@@ -1,0 +1,19 @@
+{
+  "addressTypes": [
+    { "key": "House", "text": "House / Stand" },
+    { "key": "Office", "text": "Office / Business Park" },
+    { "key": "Townhouse", "text": "Townhouse / Estate" },
+    { "key": "Apartment", "text": "Apartment / Flat" }
+  ],
+  "provinces": [
+    { "key": "Gauteng", "text": "Gauteng" },
+    { "key": "Western Cape", "text": "Western Cape" },
+    { "key": "KwaZulu-Natal", "text": "KwaZulu-Natal" },
+    { "key": "Eastern Cape", "text": "Eastern Cape" },
+    { "key": "Free State", "text": "Free State" },
+    { "key": "Limpopo", "text": "Limpopo" },
+    { "key": "Mpumalanga", "text": "Mpumalanga" },
+    { "key": "North West", "text": "North West" },
+    { "key": "Northern Cape", "text": "Northern Cape" }
+  ]
+}

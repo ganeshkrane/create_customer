@@ -1,0 +1,916 @@
+<mvc:View
+  controllerName="pepkor.lifestyle.customer.controller.CreateCustomerWizard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="createCustomerPage"
+    title="Create Customer Wizard"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    class="sapUiCompact">
+
+    <content>
+      <Wizard
+        id="createCustomerWizard"
+        complete=".onWizardCompleted"
+        class="sapUiResponsivePadding--header sapUiResponsivePadding--content">
+
+        <!-- STEP 1: BASIC DETAILS -->
+        <WizardStep
+          id="stepBasicDetails"
+          title="Basic Details"
+          validated="true"
+          icon="sap-icon://person-placeholder">
+          
+          <VBox class="sapUiSmallMargin">
+
+            <!-- Entity Type Selection -->
+            <VBox class="sapUiMediumMarginBottom">
+              <Label text="Entity Type" design="Bold" class="sapUiTinyMarginBottom"/>
+              <RadioButtonGroup
+                columns="2"
+                selectedIndex="{= ${wizardModel>/entityType} === 'Company' ? 1 : 0 }"
+                select=".onEntityTypeChange">
+                <buttons>
+                  <RadioButton id="radioIndividual" text="Individual"/>
+                  <RadioButton id="radioCompany" text="Company"/>
+                </buttons>
+              </RadioButtonGroup>
+            </VBox>
+
+            <!-- 2 Column Layout FOR COMPANY -->
+            <FlexBox
+              visible="{= ${wizardModel>/entityType} === 'Company' }"
+              renderType="Bare"
+              wrap="Wrap"
+              justifyContent="SpaceBetween"
+              class="sapUiSmallMarginBottom">
+              
+              <!-- LEFT COLUMN: Company Information -->
+              <VBox width="48%">
+                <Title text="Company Information" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <!-- Company Registered Name -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Company Registered Name:" required="true"/>
+                  <Input value="{wizardModel>/customerName}" placeholder="ABC Trading Ltd."/>
+                </VBox>
+
+                <!-- Company Registration Number -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Company Registration Number:" required="true"/>
+                  <Input value="{wizardModel>/companyRegNo}" placeholder="2006/123456/07"/>
+                </VBox>
+
+                <!-- VAT Number -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="VAT Number:"/>
+                  <Input value="{wizardModel>/vatNumber}" placeholder="4950201567"/>
+                </VBox>
+
+                <!-- Date of Birth & Gender Side by Side -->
+                <FlexBox renderType="Bare" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                  <VBox width="48%">
+                    <Label text="Date of Birth:" required="true"/>
+                    <DatePicker value="{wizardModel>/dateOfBirth}" displayFormat="dd.MM.yyyy" valueFormat="dd.MM.yyyy" placeholder="05.10.1994"/>
+                  </VBox>
+                  <VBox width="48%">
+                    <Label text="Gender:" required="true"/>
+                    <Select selectedKey="{wizardModel>/gender}" width="100%">
+                      <core:Item key="Male" text="Male"/>
+                      <core:Item key="Female" text="Female"/>
+                      <core:Item key="Other" text="Other"/>
+                    </Select>
+                  </VBox>
+                </FlexBox>
+
+                <!-- Mobile Number -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Mobile Number:" required="true"/>
+                  <Input value="{wizardModel>/mobileNumber}" placeholder="082 123 4567"/>
+                </VBox>
+              </VBox>
+
+              <!-- RIGHT COLUMN: Authorised Representative -->
+              <VBox width="48%">
+                <Title text="Authorised Representative" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <!-- Title -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Title:" required="true"/>
+                  <Select selectedKey="{wizardModel>/title}" width="100%">
+                    <core:Item key="Mr." text="Mr."/>
+                    <core:Item key="Mrs." text="Mrs."/>
+                    <core:Item key="Ms." text="Ms."/>
+                    <core:Item key="Dr." text="Dr."/>
+                    <core:Item key="Prof." text="Prof."/>
+                  </Select>
+                </VBox>
+
+                <!-- First Name -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="First Name:" required="true"/>
+                  <Input value="{wizardModel>/firstName}" placeholder="John"/>
+                </VBox>
+
+                <!-- Surname -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Surname:" required="true"/>
+                  <Input value="{wizardModel>/surname}" placeholder="Doe"/>
+                </VBox>
+
+                <!-- ID Type & ID Number Side by Side -->
+                <FlexBox renderType="Bare" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                  <VBox width="48%">
+                    <Label text="ID Type:" required="true"/>
+                    <Select selectedKey="{wizardModel>/idType}" width="100%">
+                      <core:Item key="SA ID Number" text="SA ID Number"/>
+                      <core:Item key="Passport" text="Passport"/>
+                      <core:Item key="Foreign ID" text="Foreign ID"/>
+                    </Select>
+                  </VBox>
+                  <VBox width="48%">
+                    <Label text="ID Number:" required="true"/>
+                    <Input value="{wizardModel>/idNumber}" placeholder="9410057917082"/>
+                  </VBox>
+                </FlexBox>
+
+                <!-- Email Address -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Email Address:" required="true"/>
+                  <Input value="{wizardModel>/emailAddress}" placeholder="john.doe@abctrading.co.za"/>
+                </VBox>
+              </VBox>
+
+            </FlexBox>
+
+            <!-- 2 Column Layout FOR INDIVIDUAL -->
+            <FlexBox
+              visible="{= ${wizardModel>/entityType} === 'Individual' }"
+              renderType="Bare"
+              wrap="Wrap"
+              justifyContent="SpaceBetween"
+              class="sapUiSmallMarginBottom">
+              
+              <!-- LEFT COLUMN: Personal Details -->
+              <VBox width="48%">
+                <Title text="Personal Details" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <!-- Title -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Title:" required="true"/>
+                  <Select selectedKey="{wizardModel>/title}" width="100%">
+                    <core:Item key="Mr." text="Mr."/>
+                    <core:Item key="Mrs." text="Mrs."/>
+                    <core:Item key="Ms." text="Ms."/>
+                    <core:Item key="Dr." text="Dr."/>
+                    <core:Item key="Prof." text="Prof."/>
+                  </Select>
+                </VBox>
+
+                <!-- First Name -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="First Name:" required="true"/>
+                  <Input value="{wizardModel>/firstName}" placeholder="Sipho"/>
+                </VBox>
+
+                <!-- Surname -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Surname:" required="true"/>
+                  <Input value="{wizardModel>/surname}" placeholder="Dlamini"/>
+                </VBox>
+
+                <!-- Date of Birth & Gender Side by Side -->
+                <FlexBox renderType="Bare" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                  <VBox width="48%">
+                    <Label text="Date of Birth:" required="true"/>
+                    <DatePicker value="{wizardModel>/dateOfBirth}" displayFormat="dd.MM.yyyy" valueFormat="dd.MM.yyyy" placeholder="05.10.1994"/>
+                  </VBox>
+                  <VBox width="48%">
+                    <Label text="Gender:" required="true"/>
+                    <Select selectedKey="{wizardModel>/gender}" width="100%">
+                      <core:Item key="Male" text="Male"/>
+                      <core:Item key="Female" text="Female"/>
+                      <core:Item key="Other" text="Other"/>
+                    </Select>
+                  </VBox>
+                </FlexBox>
+              </VBox>
+
+              <!-- RIGHT COLUMN: Identification & Contact Information -->
+              <VBox width="48%">
+                <Title text="Identification &amp; Contact Information" level="H4" class="sapUiSmallMarginBottom"/>
+
+                <!-- ID Type & ID Number Side by Side -->
+                <FlexBox renderType="Bare" justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+                  <VBox width="48%">
+                    <Label text="ID Type:" required="true"/>
+                    <Select selectedKey="{wizardModel>/idType}" width="100%">
+                      <core:Item key="SA ID Number" text="SA ID Number"/>
+                      <core:Item key="Passport" text="Passport"/>
+                      <core:Item key="Foreign ID" text="Foreign ID"/>
+                    </Select>
+                  </VBox>
+                  <VBox width="48%">
+                    <Label text="ID Number:" required="true"/>
+                    <Input value="{wizardModel>/idNumber}" placeholder="9410057917082"/>
+                  </VBox>
+                </FlexBox>
+
+                <!-- Mobile Number -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Mobile Number:" required="true"/>
+                  <Input value="{wizardModel>/mobileNumber}" placeholder="082 123 4567"/>
+                </VBox>
+
+                <!-- Email Address -->
+                <VBox class="sapUiSmallMarginBottom">
+                  <Label text="Email Address:" required="true"/>
+                  <Input value="{wizardModel>/emailAddress}" placeholder="sipho.dlamini@gmail.com"/>
+                </VBox>
+              </VBox>
+
+            </FlexBox>
+
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 2: ADDRESS INFORMATION (WITH MAP & MAP SEARCH ON RIGHT) -->
+        <WizardStep
+          id="stepAddress"
+          title="Address Information"
+          validated="true"
+          icon="sap-icon://map-2">
+          
+          <VBox class="sapUiSmallMargin">
+            <!-- Full-width Address Category Selector so all categories display fully -->
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout" title="Select Address Category">
+              <f:content>
+                <Label text="Address Category"/>
+                <SegmentedButton
+                  selectedKey="{wizardModel>/addressType}"
+                  selectionChange=".onAddressTypeChange"
+                  width="100%">
+                  <items>
+                    <SegmentedButtonItem key="House" text="House / Residential"/>
+                    <SegmentedButtonItem key="Office" text="Office / Commercial"/>
+                    <SegmentedButtonItem key="Townhouse" text="Townhouse / Estate"/>
+                    <SegmentedButtonItem key="Apartment" text="Apartment / Flat"/>
+                  </items>
+                </SegmentedButton>
+              </f:content>
+            </f:SimpleForm>
+
+            <!-- Side-by-side Address Form Fields (Left 50%) and Map Canvas & Search (Right 48%) -->
+            <FlexBox renderType="Bare" wrap="NoWrap" alignItems="Start" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+              
+              <!-- Left Column: Address Form Fields and Saved Addresses -->
+              <VBox width="50%" class="sapUiSmallMarginEnd">
+                <f:SimpleForm
+                  editable="true"
+                  layout="ResponsiveGridLayout"
+                  title="Address Details"
+                  labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12">
+                  <f:content>
+                    <!-- Address Label (1st place) -->
+                    <Label text="Address Label" required="true"/>
+                    <Input
+                      id="inputAddressLabel"
+                      value="{wizardModel>/addressLabel}"
+                      valueState="{wizardModel>/addressLabelState}"
+                      valueStateText="{wizardModel>/addressLabelStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="40"
+                      placeholder="e.g. Primary Residence, Head Office, Townhouse Unit, Flat 4B"/>
+
+                    <!-- House Type Specific Fields -->
+                    <Label text="House / Stand Number" required="true" visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+                    <Input
+                      id="inputHouseNumber"
+                      value="{wizardModel>/houseNumber}"
+                      valueState="{wizardModel>/houseNumberState}"
+                      valueStateText="{wizardModel>/houseNumberStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="10"
+                      placeholder="e.g. 10A"
+                      visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+
+                    <!-- Office Type Specific Fields -->
+                    <Label text="Suite / Floor" visible="{= ${wizardModel>/addressType} === 'Office' || ${wizardModel>/addressType} === 'Office / Commercial' || ${wizardModel>/addressType} === 'Office / Business' }"/>
+                    <Input
+                      id="inputOfficeUnitNumber"
+                      value="{wizardModel>/unitNumber}"
+                      valueState="{wizardModel>/unitNumberState}"
+                      valueStateText="{wizardModel>/unitNumberStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="20"
+                      placeholder="e.g. Suite 12 / Floor 2"
+                      visible="{= ${wizardModel>/addressType} === 'Office' || ${wizardModel>/addressType} === 'Office / Commercial' || ${wizardModel>/addressType} === 'Office / Business' }"/>
+
+                    <Label text="Business Name" visible="{= ${wizardModel>/addressType} === 'Office' || ${wizardModel>/addressType} === 'Office / Commercial' || ${wizardModel>/addressType} === 'Office / Business' }"/>
+                    <Input
+                      id="inputBusinessName"
+                      value="{wizardModel>/businessName}"
+                      valueState="{wizardModel>/businessNameState}"
+                      valueStateText="{wizardModel>/businessNameStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="80"
+                      placeholder="e.g. Pepkor Retail / ABC Trading"
+                      visible="{= ${wizardModel>/addressType} === 'Office' || ${wizardModel>/addressType} === 'Office / Commercial' || ${wizardModel>/addressType} === 'Office / Business' }"/>
+
+                    <!-- Townhouse Type Specific Fields -->
+                    <Label text="Unit Number" required="true" visible="{= ${wizardModel>/addressType} === 'Townhouse' || ${wizardModel>/addressType} === 'Townhouse / Estate' }"/>
+                    <Input
+                      id="inputTownhouseUnitNumber"
+                      value="{wizardModel>/unitNumber}"
+                      valueState="{wizardModel>/unitNumberState}"
+                      valueStateText="{wizardModel>/unitNumberStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="10"
+                      placeholder="e.g. Unit 45"
+                      visible="{= ${wizardModel>/addressType} === 'Townhouse' || ${wizardModel>/addressType} === 'Townhouse / Estate' }"/>
+
+                    <Label text="Estate Name" required="true" visible="{= ${wizardModel>/addressType} === 'Townhouse' || ${wizardModel>/addressType} === 'Townhouse / Estate' }"/>
+                    <Input
+                      id="inputTownhouseComplexName"
+                      value="{wizardModel>/complexName}"
+                      valueState="{wizardModel>/complexNameState}"
+                      valueStateText="{wizardModel>/complexNameStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="80"
+                      placeholder="e.g. Summerfield Estate"
+                      visible="{= ${wizardModel>/addressType} === 'Townhouse' || ${wizardModel>/addressType} === 'Townhouse / Estate' }"/>
+
+                    <!-- Apartment Type Specific Fields -->
+                    <Label text="Apartment Number" required="true" visible="{= ${wizardModel>/addressType} === 'Apartment' || ${wizardModel>/addressType} === 'Apartment / Flat' }"/>
+                    <Input
+                      id="inputAptUnitNumber"
+                      value="{wizardModel>/unitNumber}"
+                      valueState="{wizardModel>/unitNumberState}"
+                      valueStateText="{wizardModel>/unitNumberStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="10"
+                      placeholder="e.g. Apt 4B"
+                      visible="{= ${wizardModel>/addressType} === 'Apartment' || ${wizardModel>/addressType} === 'Apartment / Flat' }"/>
+
+                    <Label text="Apartment / Block Name" required="true" visible="{= ${wizardModel>/addressType} === 'Apartment' || ${wizardModel>/addressType} === 'Apartment / Flat' }"/>
+                    <Input
+                      id="inputAptComplexName"
+                      value="{wizardModel>/complexName}"
+                      valueState="{wizardModel>/complexNameState}"
+                      valueStateText="{wizardModel>/complexNameStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="80"
+                      placeholder="e.g. Marine Towers"
+                      visible="{= ${wizardModel>/addressType} === 'Apartment' || ${wizardModel>/addressType} === 'Apartment / Flat' }"/>
+
+                    <!-- Common Address Fields -->
+                    <Label text="Street Name" required="true"/>
+                    <Input
+                      id="inputStreetName"
+                      value="{wizardModel>/streetName}"
+                      valueState="{wizardModel>/streetNameState}"
+                      valueStateText="{wizardModel>/streetNameStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="80"
+                      placeholder="e.g. Blue Charm Street"/>
+
+                    <Label text="Suburb" required="true" visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+                    <Input
+                      id="inputSuburb"
+                      value="{wizardModel>/suburb}"
+                      valueState="{wizardModel>/suburbState}"
+                      valueStateText="{wizardModel>/suburbStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="60"
+                      placeholder="e.g. Olifantsfontein"
+                      visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+
+                    <Label text="City / Town" required="true" visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+                    <Input
+                      id="inputCityTown"
+                      value="{wizardModel>/cityTown}"
+                      valueState="{wizardModel>/cityTownState}"
+                      valueStateText="{wizardModel>/cityTownStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="60"
+                      placeholder="e.g. Midrand"
+                      visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+
+                    <Label text="State / Province / Region" required="true" visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+                    <ComboBox
+                      id="selectProvince"
+                      value="{wizardModel>/province}"
+                      valueState="{wizardModel>/provinceState}"
+                      valueStateText="{wizardModel>/provinceStateText}"
+                      change=".onAddressFieldLiveChange"
+                      selectionChange=".onAddressFieldLiveChange"
+                      placeholder="Select or enter state, province, or region"
+                      visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }">
+                      <core:Item key="Gauteng" text="Gauteng"/>
+                      <core:Item key="Western Cape" text="Western Cape"/>
+                      <core:Item key="KwaZulu-Natal" text="KwaZulu-Natal"/>
+                      <core:Item key="Eastern Cape" text="Eastern Cape"/>
+                      <core:Item key="Free State" text="Free State"/>
+                      <core:Item key="Limpopo" text="Limpopo"/>
+                      <core:Item key="Mpumalanga" text="Mpumalanga"/>
+                      <core:Item key="North West" text="North West"/>
+                      <core:Item key="Northern Cape" text="Northern Cape"/>
+                    </ComboBox>
+
+                    <Label text="Country" required="true" visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+                    <ComboBox
+                      id="selectCountry"
+                      value="{wizardModel>/country}"
+                      valueState="{wizardModel>/countryState}"
+                      valueStateText="{wizardModel>/countryStateText}"
+                      change=".onAddressCountryChange"
+                      selectionChange=".onAddressCountryChange"
+                      placeholder="Select a country"
+                      visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }">
+                      <core:Item key="South Africa (ZA)" text="South Africa (ZA)"/>
+                      <core:Item key="Angola (AO)" text="Angola (AO)"/>
+                      <core:Item key="Botswana (BW)" text="Botswana (BW)"/>
+                      <core:Item key="Eswatini (SZ)" text="Eswatini (SZ)"/>
+                      <core:Item key="Lesotho (LS)" text="Lesotho (LS)"/>
+                      <core:Item key="Namibia (NA)" text="Namibia (NA)"/>
+                      <core:Item key="Zambia (ZM)" text="Zambia (ZM)"/>
+                    </ComboBox>
+
+                    <Label text="Postal Code" visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+                    <Input
+                      id="inputPostalCode"
+                      value="{wizardModel>/postalCode}"
+                      valueState="{wizardModel>/postalCodeState}"
+                      valueStateText="{wizardModel>/postalCodeStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      maxLength="10"
+                      placeholder="e.g. 1685"
+                      visible="{= ${wizardModel>/addressType} === 'House' || ${wizardModel>/addressType} === 'House / Residential' }"/>
+
+                    <Label text="Address Instructions"/>
+                    <TextArea
+                      id="inputAddressInstructions"
+                      value="{wizardModel>/addressInstructions}"
+                      valueState="{wizardModel>/addressInstructionsState}"
+                      valueStateText="{wizardModel>/addressInstructionsStateText}"
+                      liveChange=".onAddressFieldLiveChange"
+                      rows="2"
+                      maxLength="200"
+                      placeholder="Special delivery instructions or gate codes..."/>
+
+                    <Label text="Delivery Schedule" required="true" design="Bold" visible="{= ${wizardModel>/addressType} === 'Office' || ${wizardModel>/addressType} === 'Office / Commercial' || ${wizardModel>/addressType} === 'Office / Business' || ${wizardModel>/addressType} === 'Townhouse' || ${wizardModel>/addressType} === 'Townhouse / Estate' }"/>
+                    <VBox id="vboxDeliverySchedule" visible="{= ${wizardModel>/addressType} === 'Office' || ${wizardModel>/addressType} === 'Office / Commercial' || ${wizardModel>/addressType} === 'Office / Business' || ${wizardModel>/addressType} === 'Townhouse' || ${wizardModel>/addressType} === 'Townhouse / Estate' }">
+                      <CheckBox selected="{wizardModel>/deliveryOnWeekdays}" text="Delivery allowed on Weekdays" select=".onAddressFieldLiveChange"/>
+                      <CheckBox selected="{wizardModel>/noDeliveryOnWeekends}" text="No Delivery allowed on Weekends" select=".onAddressFieldLiveChange"/>
+                    </VBox>
+                  </f:content>
+                </f:SimpleForm>
+
+                <!-- Add New Address Button -->
+                <FlexBox justifyContent="End" alignItems="Center" class="sapUiMediumMarginTop sapUiTinyMarginBottom">
+                  <Button
+                    text="Add New Address"
+                    type="Emphasized"
+                    icon="sap-icon://add"
+                    press=".onAddNewAddress"
+                    enabled="{= (${wizardModel>/savedAddresses}.length || 0) &lt; 5 }"/>
+                </FlexBox>
+              </VBox>
+
+              <!-- Right Column: Google Map Direct Search & Live Map View (Google Maps Style) -->
+              <VBox width="48%">
+                <Panel headerText="Map &amp; Delivery Location Search" expandable="false">
+                  <content>
+                    <VBox class="sapUiSmallMargin">
+                      <!-- Google Maps Search Overlay Widget & Live Map Frame -->
+                      <core:HTML content="{wizardModel>/mapHtmlContent}"/>
+
+                      <ObjectStatus
+                        text="{wizardModel>/mapLocationStatusText}"
+                        state="Success"
+                        icon="sap-icon://map-2"
+                        class="sapUiTinyMarginTop"/>
+                    </VBox>
+                  </content>
+                </Panel>
+              </VBox>
+
+            </FlexBox>
+
+            <!-- Full Page Width Created Addresses Panels Container -->
+            <VBox width="100%" class="sapUiMediumMarginTop" visible="{= (${wizardModel>/savedAddresses}.length || 0) > 0 }">
+              <Title text="Created Addresses ({= ${wizardModel>/savedAddresses}.length || 0 })" level="H4" class="sapUiSmallMarginBottom"/>
+
+              <VBox items="{wizardModel>/savedAddresses}">
+                <items>
+                  <Panel expandable="true" expanded="true" headerText="{wizardModel>addressLabel}" width="100%" class="sapUiTinyMarginBottom">
+                    <headerToolbar>
+                      <OverflowToolbar>
+                        <Title text="{wizardModel>addressLabel}" level="H5"/>
+                        <ObjectStatus text="{wizardModel>addressType}" state="Success" icon="sap-icon://home" class="sapUiTinyMarginBegin"/>
+                        <ToolbarSpacer/>
+                        <Button icon="sap-icon://delete" type="Transparent" tooltip="Remove Address" press=".onRemoveSavedAddress"/>
+                      </OverflowToolbar>
+                    </headerToolbar>
+                    <content>
+                      <VBox class="sapUiSmallMargin">
+                        <f:SimpleForm
+                          editable="false"
+                          layout="ResponsiveGridLayout"
+                          labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12"
+                          emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                          columnsXL="2" columnsL="2" columnsM="2"
+                          class="sapUiNoMargin">
+                          <f:content>
+                            <!-- Section 1: Location & Premises Details -->
+                            <core:Title text="Location &amp; Premises Details"/>
+
+                            <Label text="Address Category" wrapping="false"/>
+                            <Text text="{wizardModel>addressType}"/>
+
+                            <Label text="Address Label" wrapping="false"/>
+                            <Text text="{wizardModel>addressLabel}"/>
+
+                            <Label text="House / Stand No" visible="{= !!${wizardModel>houseNumber} }" wrapping="false"/>
+                            <Text text="{wizardModel>houseNumber}" visible="{= !!${wizardModel>houseNumber} }"/>
+
+                            <Label text="Building / Park Name" visible="{= !!${wizardModel>complexName} }" wrapping="false"/>
+                            <Text text="{wizardModel>complexName}" visible="{= !!${wizardModel>complexName} }"/>
+
+                            <Label text="Unit / Suite No" visible="{= !!${wizardModel>unitNumber} }" wrapping="false"/>
+                            <Text text="{wizardModel>unitNumber}" visible="{= !!${wizardModel>unitNumber} }"/>
+
+                            <Label text="Business Name" visible="{= !!${wizardModel>businessName} }" wrapping="false"/>
+                            <Text text="{wizardModel>businessName}" visible="{= !!${wizardModel>businessName} }"/>
+
+                            <Label text="Estate Name" visible="{= !!${wizardModel>estateName} }" wrapping="false"/>
+                            <Text text="{wizardModel>estateName}" visible="{= !!${wizardModel>estateName} }"/>
+
+                            <Label text="Apartment Number" visible="{= !!${wizardModel>apartmentNumber} }" wrapping="false"/>
+                            <Text text="{wizardModel>apartmentNumber}" visible="{= !!${wizardModel>apartmentNumber} }"/>
+
+                            <Label text="Street Name" wrapping="false"/>
+                            <Text text="{wizardModel>streetName}"/>
+
+                            <!-- Section 2: Area & Delivery Details -->
+                            <core:Title text="Area &amp; Delivery Details"/>
+
+                            <Label text="Suburb" wrapping="false"/>
+                            <Text text="{wizardModel>suburb}"/>
+
+                            <Label text="City / Town" wrapping="false"/>
+                            <Text text="{wizardModel>cityTown}"/>
+
+                            <Label text="Province / State" wrapping="false"/>
+                            <Text text="{wizardModel>province}"/>
+
+                            <Label text="Country" wrapping="false"/>
+                            <Text text="{wizardModel>country}"/>
+
+                            <Label text="Postal Code" visible="{= !!${wizardModel>postalCode} }" wrapping="false"/>
+                            <Text text="{wizardModel>postalCode}" visible="{= !!${wizardModel>postalCode} }"/>
+
+                            <Label text="Delivery Instructions" visible="{= !!${wizardModel>addressInstructions} }" wrapping="false"/>
+                            <Text text="{wizardModel>addressInstructions}" visible="{= !!${wizardModel>addressInstructions} }"/>
+
+                            <Label text="Delivery Schedule" wrapping="false"/>
+                            <Text text="{= (${wizardModel>deliveryOnWeekdays} ? 'Weekdays Allowed' : '') + (${wizardModel>noDeliveryOnWeekends} ? ' | No Weekends' : '') }"/>
+                          </f:content>
+                        </f:SimpleForm>
+                      </VBox>
+                    </content>
+                  </Panel>
+                </items>
+              </VBox>
+            </VBox>
+          </VBox>
+        </WizardStep>
+
+        <!-- STEP 3: MARKETING & SALES ORG -->
+        <WizardStep
+          id="stepMarketing"
+          title="Marketing &amp; Sales Org"
+          validated="true"
+          icon="sap-icon://sales-notification"
+          complete=".onStepMarketingComplete">
+          <f:SimpleForm
+            editable="true"
+            layout="ResponsiveGridLayout"
+            title="Sales Organization &amp; Marketing Preferences"
+            labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+            columnsXL="2" columnsL="2" columnsM="1">
+            <f:content>
+              <core:Title text="Sales Organization Setup"/>
+              <Label text="Sales Organization" required="true"/>
+              <Select
+                id="selectSalesOrg"
+                selectedKey="{wizardModel>/salesOrg}"
+                valueState="{wizardModel>/salesOrgState}"
+                valueStateText="{wizardModel>/salesOrgStateText}"
+                change=".onStep3FieldChange">
+                <core:Item key="1000 - Sales Org" text="1000 - Sales Org"/>
+                <core:Item key="2000 - Retail Org" text="2000 - Retail Org"/>
+              </Select>
+
+              <Label text="Distribution Channel" required="true"/>
+              <Select
+                id="selectDistChannel"
+                selectedKey="{wizardModel>/distributionChannel}"
+                valueState="{wizardModel>/distributionChannelState}"
+                valueStateText="{wizardModel>/distributionChannelStateText}"
+                change=".onStep3FieldChange">
+                <core:Item key="10 - Direct" text="10 - Direct"/>
+                <core:Item key="20 - Wholesale" text="20 - Wholesale"/>
+              </Select>
+
+              <Label text="Division" required="true"/>
+              <Select
+                id="selectDivision"
+                selectedKey="{wizardModel>/division}"
+                valueState="{wizardModel>/divisionState}"
+                valueStateText="{wizardModel>/divisionStateText}"
+                change=".onStep3FieldChange">
+                <core:Item key="00 - Cross Division" text="00 - Cross Division"/>
+                <core:Item key="10 - Consumer Goods" text="10 - Consumer Goods"/>
+              </Select>
+
+              <core:Title text="Communication &amp; Preferences"/>
+              <Label text="Preferred Channel" required="true"/>
+              <Select
+                id="selectPreferredChannel"
+                selectedKey="{wizardModel>/preferredChannel}"
+                valueState="{wizardModel>/preferredChannelState}"
+                valueStateText="{wizardModel>/preferredChannelStateText}"
+                change=".onStep3FieldChange">
+                <core:Item key="Email" text="Email"/>
+                <core:Item key="SMS" text="SMS"/>
+                <core:Item key="WhatsApp" text="WhatsApp"/>
+                <core:Item key="Phone" text="Phone"/>
+              </Select>
+
+              <Label text="Marketing Consent" required="true"/>
+              <Select
+                id="selectMarketingConsent"
+                selectedKey="{wizardModel>/marketingConsent}"
+                valueState="{wizardModel>/marketingConsentState}"
+                valueStateText="{wizardModel>/marketingConsentStateText}"
+                change=".onStep3FieldChange">
+                <core:Item key="Yes" text="Yes - Opt In"/>
+                <core:Item key="No" text="No - Opt Out"/>
+              </Select>
+
+              <Label text="Communication Type"/>
+              <Select selectedKey="{wizardModel>/communication}">
+                <core:Item key="All Updates" text="All Updates &amp; Promotional Offers"/>
+                <core:Item key="Account Only" text="Account Updates Only"/>
+                <core:Item key="Critical Only" text="Critical Notifications Only"/>
+              </Select>
+
+              <Label text="Acquisition Source"/>
+              <Input
+                id="inputSource"
+                value="{wizardModel>/source}"
+                valueState="{wizardModel>/sourceState}"
+                valueStateText="{wizardModel>/sourceStateText}"
+                liveChange=".onStep3FieldChange"
+                placeholder="e.g. Website, In-Store, Direct Lead"/>
+
+              <Label text="Internal Notes"/>
+              <TextArea
+                id="inputNotes"
+                value="{wizardModel>/notes}"
+                valueState="{wizardModel>/notesState}"
+                valueStateText="{wizardModel>/notesStateText}"
+                liveChange=".onStep3FieldChange"
+                rows="2"
+                placeholder="Additional customer notes..."/>
+            </f:content>
+          </f:SimpleForm>
+        </WizardStep>
+
+        <!-- STEP 4: REVIEW & CONFIRMATION -->
+        <WizardStep
+          id="stepReview"
+          title="Review &amp; Confirm"
+          validated="true"
+          icon="sap-icon://accept">
+          <VBox class="sapUiSmallMargin">
+            
+            <!-- 3 Side-By-Side Columns matching reference screenshot -->
+            <FlexBox renderType="Bare" wrap="Wrap" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+              
+              <!-- COLUMN 1: Basic Details -->
+              <VBox width="31%" class="sapUiSmallMarginEnd" style="border-right: 1px solid #dcdcdc; padding-right: 1rem;">
+                <Title text="Basic Details" level="H4" class="sapUiSmallMarginBottom"/>
+                
+                <f:SimpleForm
+                  editable="false"
+                  layout="ResponsiveGridLayout"
+                  labelSpanXL="5" labelSpanL="5" labelSpanM="6" labelSpanS="6"
+                  emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                  columnsXL="1" columnsL="1" columnsM="1">
+                  <f:content>
+                    <Label text="Entity Type:"/>
+                    <Text text="{wizardModel>/entityType}"/>
+
+                    <Label text="Company Name:" visible="{= ${wizardModel>/entityType} === 'Company' }"/>
+                    <Text text="{wizardModel>/customerName}" visible="{= ${wizardModel>/entityType} === 'Company' }"/>
+
+                    <Label text="Reg. Number:" visible="{= ${wizardModel>/entityType} === 'Company' }"/>
+                    <Text text="{wizardModel>/companyRegNo}" visible="{= ${wizardModel>/entityType} === 'Company' }"/>
+
+                    <Label text="VAT Number:" visible="{= ${wizardModel>/entityType} === 'Company' }"/>
+                    <Text text="{wizardModel>/vatNumber}" visible="{= ${wizardModel>/entityType} === 'Company' }"/>
+
+                    <Label text="Rep. Name:"/>
+                    <Text text="{= (${wizardModel>/title} ? ${wizardModel>/title} + ' ' : '') + (${wizardModel>/firstName} || '') + ' ' + (${wizardModel>/surname} || '') }"/>
+
+                    <Label text="ID Number:" visible="{= ${wizardModel>/entityType} === 'Individual' }"/>
+                    <Text text="{wizardModel>/idNumber}" visible="{= ${wizardModel>/entityType} === 'Individual' }"/>
+
+                    <Label text="Mobile Number:"/>
+                    <Text text="{wizardModel>/mobileNumber}"/>
+
+                    <Label text="Email Address:"/>
+                    <Text text="{wizardModel>/emailAddress}"/>
+                  </f:content>
+                </f:SimpleForm>
+              </VBox>
+
+              <!-- COLUMN 2: Delivery & Saved Addresses -->
+              <VBox width="31%" class="sapUiSmallMarginEnd" style="border-right: 1px solid #dcdcdc; padding-right: 1rem;">
+                <Title text="Delivery &amp; Saved Addresses ({= ${wizardModel>/savedAddresses}.length || (${wizardModel>/streetName} ? 1 : 0) })" level="H4" class="sapUiSmallMarginBottom"/>
+                
+                <!-- Saved Addresses Cards list -->
+                <VBox items="{wizardModel>/savedAddresses}" visible="{= (${wizardModel>/savedAddresses}.length || 0) > 0 }">
+                  <items>
+                    <Panel expandable="true" expanded="true" headerText="{wizardModel>addressLabel}" class="sapUiTinyMarginBottom">
+                      <headerToolbar>
+                        <OverflowToolbar>
+                          <Title text="{wizardModel>addressLabel}" level="H5"/>
+                          <ObjectStatus text="{wizardModel>addressType}" state="Success" icon="sap-icon://home" class="sapUiTinyMarginBegin"/>
+                        </OverflowToolbar>
+                      </headerToolbar>
+                      <content>
+                        <f:SimpleForm
+                          editable="false"
+                          layout="ResponsiveGridLayout"
+                          labelSpanXL="5" labelSpanL="5" labelSpanM="6" labelSpanS="12"
+                          emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                          columnsXL="1" columnsL="1" columnsM="1"
+                          class="sapUiNoMargin">
+                          <f:content>
+                            <core:Title text="Location &amp; Premises Details"/>
+
+                            <Label text="Address Category" wrapping="false"/>
+                            <Text text="{wizardModel>addressType}"/>
+
+                            <Label text="Address Label" wrapping="false"/>
+                            <Text text="{wizardModel>addressLabel}"/>
+
+                            <Label text="House / Stand No" visible="{= !!${wizardModel>houseNumber} }" wrapping="false"/>
+                            <Text text="{wizardModel>houseNumber}" visible="{= !!${wizardModel>houseNumber} }"/>
+
+                            <Label text="Building / Park Name" visible="{= !!${wizardModel>complexName} }" wrapping="false"/>
+                            <Text text="{wizardModel>complexName}" visible="{= !!${wizardModel>complexName} }"/>
+
+                            <Label text="Unit / Suite No" visible="{= !!${wizardModel>unitNumber} }" wrapping="false"/>
+                            <Text text="{wizardModel>unitNumber}" visible="{= !!${wizardModel>unitNumber} }"/>
+
+                            <Label text="Business Name" visible="{= !!${wizardModel>businessName} }" wrapping="false"/>
+                            <Text text="{wizardModel>businessName}" visible="{= !!${wizardModel>businessName} }"/>
+
+                            <Label text="Estate Name" visible="{= !!${wizardModel>estateName} }" wrapping="false"/>
+                            <Text text="{wizardModel>estateName}" visible="{= !!${wizardModel>estateName} }"/>
+
+                            <Label text="Apartment Number" visible="{= !!${wizardModel>apartmentNumber} }" wrapping="false"/>
+                            <Text text="{wizardModel>apartmentNumber}" visible="{= !!${wizardModel>apartmentNumber} }"/>
+
+                            <Label text="Street Name" wrapping="false"/>
+                            <Text text="{wizardModel>streetName}"/>
+
+                            <core:Title text="Area &amp; Delivery Details"/>
+
+                            <Label text="Suburb" wrapping="false"/>
+                            <Text text="{wizardModel>suburb}"/>
+
+                            <Label text="City / Town" wrapping="false"/>
+                            <Text text="{wizardModel>cityTown}"/>
+
+                            <Label text="Province / State" wrapping="false"/>
+                            <Text text="{wizardModel>province}"/>
+
+                            <Label text="Country" wrapping="false"/>
+                            <Text text="{wizardModel>country}"/>
+
+                            <Label text="Postal Code" visible="{= !!${wizardModel>postalCode} }" wrapping="false"/>
+                            <Text text="{wizardModel>postalCode}" visible="{= !!${wizardModel>postalCode} }"/>
+
+                            <Label text="Delivery Instructions" visible="{= !!${wizardModel>addressInstructions} }" wrapping="false"/>
+                            <Text text="{wizardModel>addressInstructions}" visible="{= !!${wizardModel>addressInstructions} }"/>
+                          </f:content>
+                        </f:SimpleForm>
+                      </content>
+                    </Panel>
+                  </items>
+                </VBox>
+
+                <!-- Fallback single address form if savedAddresses is empty -->
+                <f:SimpleForm
+                  visible="{= (${wizardModel>/savedAddresses}.length || 0) === 0 }"
+                  editable="false"
+                  layout="ResponsiveGridLayout"
+                  labelSpanXL="4" labelSpanL="4" labelSpanM="5" labelSpanS="5"
+                  emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                  columnsXL="1" columnsL="1" columnsM="1">
+                  <f:content>
+                    <Label text="Type:"/>
+                    <Text text="{wizardModel>/addressType}"/>
+
+                    <Label text="Label:"/>
+                    <Text text="{wizardModel>/addressLabel}"/>
+
+                    <Label text="Address:"/>
+                    <VBox>
+                      <Text text="{= (${wizardModel>/businessName} ? ${wizardModel>/businessName} + ' - ' : '') + (${wizardModel>/apartmentNumber} ? ${wizardModel>/apartmentNumber} + ' ' : '') + (${wizardModel>/unitNumber} ? ${wizardModel>/unitNumber} + ' ' : '') + (${wizardModel>/houseNumber} ? ${wizardModel>/houseNumber} + ' ' : '') + (${wizardModel>/streetName} || '') }"/>
+                      <Text text="{= (${wizardModel>/estateName} ? ${wizardModel>/estateName} + ', ' : '') + (${wizardModel>/suburb} || '') + (${wizardModel>/cityTown} ? ', ' + ${wizardModel>/cityTown} : '') }"/>
+                      <Text text="{= (${wizardModel>/province} || '') + (${wizardModel>/postalCode} ? ', ' + ${wizardModel>/postalCode} : '') }"/>
+                      <Text text="{wizardModel>/country}"/>
+                    </VBox>
+
+                    <Label text="Instructions:"/>
+                    <Text text="{wizardModel>/addressInstructions}"/>
+                  </f:content>
+                </f:SimpleForm>
+              </VBox>
+
+              <!-- COLUMN 3: Marketing Information -->
+              <VBox width="32%">
+                <Title text="Marketing Information" level="H4" class="sapUiSmallMarginBottom"/>
+                
+                <f:SimpleForm
+                  editable="false"
+                  layout="ResponsiveGridLayout"
+                  labelSpanXL="5" labelSpanL="5" labelSpanM="6" labelSpanS="6"
+                  emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+                  columnsXL="1" columnsL="1" columnsM="1">
+                  <f:content>
+                    <Label text="Preferred Channel:"/>
+                    <Text text="{wizardModel>/preferredChannel}"/>
+
+                    <Label text="Marketing Consent:"/>
+                    <Text text="{wizardModel>/marketingConsent}"/>
+
+                    <Label text="Customer Category:"/>
+                    <Text text="{= ${wizardModel>/entityType} === 'Company' ? 'Corporate' : 'Private Customer' }"/>
+
+                    <Label text="Customer Group:"/>
+                    <Text text="General"/>
+
+                    <Label text="Sales Org:"/>
+                    <Text text="{wizardModel>/salesOrg}"/>
+
+                    <Label text="Channel:"/>
+                    <Text text="{wizardModel>/distributionChannel}"/>
+
+                    <Label text="Division:"/>
+                    <Text text="{wizardModel>/division}"/>
+
+                    <Label text="Source:"/>
+                    <Text text="{wizardModel>/source}"/>
+                  </f:content>
+                </f:SimpleForm>
+              </VBox>
+
+            </FlexBox>
+          </VBox>
+        </WizardStep>
+      </Wizard>
+    </content>
+
+    <!-- FOOTER WITH CREATE CUSTOMER ON RIGHT HAND SIDE -->
+    <footer>
+      <OverflowToolbar>
+        <Button
+          id="btnFooterMessagePopover"
+          icon="sap-icon://message-popup"
+          text="{= (${wizardModel>/addressValidationMessages} || []).length }"
+          type="{= (${wizardModel>/addressValidationMessages} || []).length > 0 ? 'Reject' : 'Default' }"
+          visible="{= (${wizardModel>/addressValidationMessages} || []).length > 0 }"
+          press=".onShowAddressMessagePopover"/>
+        <ToolbarSpacer/>
+        <Button
+          text="Create Customer"
+          type="Accept"
+          icon="sap-icon://save"
+          press=".onFinalizeCustomerCreation"/>
+      </OverflowToolbar>
+    </footer>
+
+  </Page>
+</mvc:View>

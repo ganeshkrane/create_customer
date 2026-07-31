@@ -1,0 +1,9 @@
+<mvc:View
+  controllerName="pepkor.lifestyle.customer.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <Shell id="shell">
+    <App id="appContainer" />
+  </Shell>
+</mvc:View>

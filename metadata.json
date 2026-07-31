@@ -1,0 +1,6 @@
+{
+  "name": "Pepkor Lifestyle - SAP Fiori UI5 Customer Search & Create",
+  "description": "SAP Fiori UI5 application featuring Customer Search (Screen 1) and the complete 12-screen customer creation and sales order workflow based on SAP Fiori guidelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

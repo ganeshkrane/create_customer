@@ -1,0 +1,24 @@
+{
+  "salesOrders": [
+    {
+      "orderId": "5000001024",
+      "customerNo": "CUST1001",
+      "customerName": "ABC Trading Ltd.",
+      "requestedDate": "2023-10-24",
+      "netAmount": "12,450.00 ZAR",
+      "status": "Delivered",
+      "docType": "ZORO - Standard Order",
+      "poNumber": "PO-99210-22"
+    },
+    {
+      "orderId": "5000001025",
+      "customerNo": "CUST1002",
+      "customerName": "Global Retail SA",
+      "requestedDate": "2023-10-25",
+      "netAmount": "4,200.00 ZAR",
+      "status": "In Process",
+      "docType": "ZORO - Standard Order",
+      "poNumber": "PO-88120-11"
+    }
+  ]
+}

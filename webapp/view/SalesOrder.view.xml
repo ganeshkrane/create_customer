@@ -1,0 +1,76 @@
+<mvc:View
+  controllerName="pepkor.lifestyle.customer.controller.SalesOrder"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true">
+
+  <Page
+    title="Crestle Sales Order"
+    showNavButton="true"
+    navButtonPress=".onNavBack">
+    <content>
+      <ObjectHeader
+        title="{sales>/customerName}"
+        number="{sales>/customerNo}"
+        numberUnit="Customer ID"
+        numberActive="true"
+        numberPress=".onCustomerNumberPress"
+        intro="Sales Order Header">
+        <statuses>
+          <ObjectStatus text="Active Customer" state="Success"/>
+        </statuses>
+      </ObjectHeader>
+
+      <IconTabBar id="idIconTabBar" headerMode="Inline">
+        <items>
+          <IconTabFilter text="General Information">
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+              <f:content>
+                <Label text="Sales Document Type"/>
+                <Select selectedKey="ZORO">
+                  <core:Item xmlns:core="sap.ui.core" key="ZORO" text="ZORO - Standard Order"/>
+                  <core:Item xmlns:core="sap.ui.core" key="ZOR2" text="ZOR2 - Express Order"/>
+                </Select>
+
+                <Label text="PO Number (Application ID)"/>
+                <Input value="{sales>/poNumber}" placeholder="PO-99210-22"/>
+
+                <Label text="Requested Delivery Date"/>
+                <DatePicker value="{sales>/deliveryDate}"/>
+              </f:content>
+            </f:SimpleForm>
+          </IconTabFilter>
+
+          <IconTabFilter text="Items">
+            <Table items="{sales>/items}">
+              <columns>
+                <Column><Text text="Item No."/></Column>
+                <Column><Text text="Material"/></Column>
+                <Column><Text text="Quantity"/></Column>
+                <Column><Text text="Net Price"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{sales>itemNo}"/>
+                    <Text text="{sales>material}"/>
+                    <Text text="{sales>qty}"/>
+                    <Text text="{sales>price}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+        </items>
+      </IconTabBar>
+    </content>
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer/>
+        <Button text="Save Order" type="Emphasized" press=".onSaveSalesOrder"/>
+        <Button text="Cancel" press=".onNavBack"/>
+      </OverflowToolbar>
+    </footer>
+  </Page>
+</mvc:View>

@@ -1,0 +1,137 @@
+{
+    "_version": "1.40.0",
+    "sap.app": {
+        "id": "pepkor.lifestyle.customer",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "title": "Pepkor Lifestyle Customer Management",
+        "description": "SAPUI5 Customer Search, Wizard & Sales Order App",
+        "dataSources": {
+            "customerData": {
+                "uri": "model/mockData/customers.json",
+                "type": "JSON"
+            },
+            "salesOrderData": {
+                "uri": "model/mockData/salesOrders.json",
+                "type": "JSON"
+            },
+            "addressTypeData": {
+                "uri": "model/mockData/addressTypes.json",
+                "type": "JSON"
+            }
+        },
+        "sourceTemplate": {
+            "id": "@sap/ux-app-migrator:freestyle",
+            "version": "1.29.0",
+            "toolsId": "0eeaf0c5-296f-4d61-b24a-7fee73fa8cdd"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "pepkor.lifestyle.customer.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        },
+        "dependencies": {
+            "minUI5Version": "1.108.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.f": {},
+                "sap.ui.layout": {},
+                "sap.ui.table": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "": {
+                "type": "sap.ui.model.json.JSONModel",
+                "dataSource": "customerData"
+            },
+            "sales": {
+                "type": "sap.ui.model.json.JSONModel",
+                "dataSource": "salesOrderData"
+            },
+            "addressOptions": {
+                "type": "sap.ui.model.json.JSONModel",
+                "dataSource": "addressTypeData"
+            },
+            "wizardModel": {
+                "type": "sap.ui.model.json.JSONModel"
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "pepkor.lifestyle.customer.view",
+                "controlId": "appContainer",
+                "controlAggregation": "pages"
+            },
+            "routes": [
+                {
+                    "name": "CustomerSearch",
+                    "pattern": "",
+                    "target": [
+                        "CustomerSearch"
+                    ]
+                },
+                {
+                    "name": "CreateCustomerWizard",
+                    "pattern": "create",
+                    "target": [
+                        "CreateCustomerWizard"
+                    ]
+                },
+                {
+                    "name": "CustomerDetail",
+                    "pattern": "customer/{customerId}",
+                    "target": [
+                        "CustomerDetail"
+                    ]
+                },
+                {
+                    "name": "SalesOrder",
+                    "pattern": "sales-order/{customerId}",
+                    "target": [
+                        "SalesOrder"
+                    ]
+                }
+            ],
+            "targets": {
+                "CustomerSearch": {
+                    "viewName": "CustomerSearch",
+                    "viewLevel": 1
+                },
+                "CreateCustomerWizard": {
+                    "viewName": "CreateCustomerWizard",
+                    "viewLevel": 2
+                },
+                "CustomerDetail": {
+                    "viewName": "CustomerDetail",
+                    "viewLevel": 2
+                },
+                "SalesOrder": {
+                    "viewName": "SalesOrder",
+                    "viewLevel": 2
+                }
+            }
+        }
+    }
+}
